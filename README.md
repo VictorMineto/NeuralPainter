@@ -1,3 +1,3 @@
 # Neural Painter
 
-Image reconstruction through optimized brush strokes.
+Differentiable inverse graphics and stochastic brush search.
