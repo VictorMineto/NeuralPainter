@@ -1,0 +1,122 @@
+[
+  {
+    "scene": "alpine_dusk",
+    "implementation": "JavaScript reference; truncated local Gaussian, independent RNG",
+    "size": 64,
+    "iterations": 1800,
+    "candidates": 24,
+    "seed": 7,
+    "accepted": 1681,
+    "initial_mse": 0.3789774784517482,
+    "final_mse": 0.00001165228409811092,
+    "psnr_db": 49.33588935240923,
+    "checkpoints": [
+      {
+        "iteration": 240,
+        "psnr_db": 29.626736133419385
+      },
+      {
+        "iteration": 480,
+        "psnr_db": 33.28461642851834
+      },
+      {
+        "iteration": 960,
+        "psnr_db": 42.39341835668847
+      },
+      {
+        "iteration": 1800,
+        "psnr_db": 49.33588935240923
+      }
+    ]
+  },
+  {
+    "scene": "sunset_harbor",
+    "implementation": "JavaScript reference; truncated local Gaussian, independent RNG",
+    "size": 64,
+    "iterations": 1800,
+    "candidates": 24,
+    "seed": 7,
+    "accepted": 1755,
+    "initial_mse": 0.2679450735176371,
+    "final_mse": 0.00007043227734439182,
+    "psnr_db": 41.52228268982184,
+    "checkpoints": [
+      {
+        "iteration": 240,
+        "psnr_db": 24.65967095800859
+      },
+      {
+        "iteration": 480,
+        "psnr_db": 26.482006327610478
+      },
+      {
+        "iteration": 960,
+        "psnr_db": 33.251518829334536
+      },
+      {
+        "iteration": 1800,
+        "psnr_db": 41.52228268982184
+      }
+    ]
+  },
+  {
+    "scene": "desert_monolith",
+    "implementation": "JavaScript reference; truncated local Gaussian, independent RNG",
+    "size": 64,
+    "iterations": 1800,
+    "candidates": 24,
+    "seed": 7,
+    "accepted": 1688,
+    "initial_mse": 0.20157188207648788,
+    "final_mse": 0.00001503548244537972,
+    "psnr_db": 48.228826320792805,
+    "checkpoints": [
+      {
+        "iteration": 240,
+        "psnr_db": 29.603748379269593
+      },
+      {
+        "iteration": 480,
+        "psnr_db": 32.96739214434914
+      },
+      {
+        "iteration": 960,
+        "psnr_db": 41.680669612370245
+      },
+      {
+        "iteration": 1800,
+        "psnr_db": 48.228826320792805
+      }
+    ]
+  },
+  {
+    "scene": "abstract_garden",
+    "implementation": "JavaScript reference; truncated local Gaussian, independent RNG",
+    "size": 64,
+    "iterations": 1800,
+    "candidates": 24,
+    "seed": 7,
+    "accepted": 1741,
+    "initial_mse": 0.4364708820828663,
+    "final_mse": 0.00021382133158608162,
+    "psnr_db": 36.699489701843234,
+    "checkpoints": [
+      {
+        "iteration": 240,
+        "psnr_db": 21.31436107419596
+      },
+      {
+        "iteration": 480,
+        "psnr_db": 23.540936612155402
+      },
+      {
+        "iteration": 960,
+        "psnr_db": 29.330289769238448
+      },
+      {
+        "iteration": 1800,
+        "psnr_db": 36.699489701843234
+      }
+    ]
+  }
+]
