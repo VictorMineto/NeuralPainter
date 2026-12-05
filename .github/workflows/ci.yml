@@ -20,6 +20,7 @@ jobs:
       - run: pip install -e '.[dev]'
       - run: pytest -q
       - run: neural-painter --size 48 --strokes 48 --candidates 8 --refine 5 --compare
+      - run: neural-painter --gallery --output runs/gallery-smoke --size 24 --strokes 12 --candidates 4
       - uses: actions/upload-artifact@v4
         with:
           name: demo-python-${{ matrix.python }}

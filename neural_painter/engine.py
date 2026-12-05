@@ -30,7 +30,7 @@ def apply(canvas, stroke, x, y):
 def mse(a,b):
     return float(np.mean((a-b)**2))
 
-def paint(target, budget=240, candidates=24, seed=7, strategy="adaptive", capture=12):
+def paint(target, budget=1800, candidates=32, seed=7, strategy="adaptive", capture=60):
     """Greedy stochastic search. Each accepted stroke decreases pixel MSE."""
     target=np.asarray(target,dtype=np.float32)
     if target.ndim!=3 or target.shape[-1]!=3 or not np.isfinite(target).all() or target.min()<0 or target.max()>1:
@@ -45,27 +45,39 @@ def paint(target, budget=240, candidates=24, seed=7, strategy="adaptive", captur
     for i in range(budget):
         residual=target-canvas
         weights=np.sum(residual**2,axis=-1).ravel()+1e-8
-        weights=weights/weights.sum()
+        cdf=np.cumsum(weights,dtype=np.float64)
         best=None; best_loss=history[-1]
-        scale=max(1.3,min(h,w)*(.20*(1-i/budget)**2+.018))
+        # Spend the last half of the budget on progressively finer detail.
+        t=i/max(1,budget-1)
+        scale=max(.62,min(h,w)*.20*(1-t)**4+.62)
         for _ in range(candidates):
-            idx=int(rng.choice(h*w,p=weights)) if strategy=="adaptive" else int(rng.integers(h*w))
+            idx=int(np.searchsorted(cdf,rng.random()*cdf[-1],side='right')) if strategy=="adaptive" else int(rng.integers(h*w))
             cy,cx=divmod(idx,w)
-            rx=max(.8,scale*rng.uniform(.55,1.8))
-            ry=max(.8,rx*rng.uniform(.25,1))
+            rx=max(.48,scale*rng.uniform(.55,1.8))
+            ry=max(.40,rx*rng.uniform(.25,1))
             opacity=float(rng.uniform(.55,1))
             proto=Stroke(cx,cy,rx,ry,float(rng.uniform(0,np.pi)),(0,0,0),opacity)
-            a=mask(proto,x,y)[...,None]
-            # Closed-form least-squares optimal RGB for fixed geometry.
-            rgb=np.clip(np.sum(a*(target-(1-a)*canvas),axis=(0,1))/max(float(np.sum(a*a)),1e-12),0,1)
-            stroke=Stroke(cx,cy,rx,ry,proto.angle,tuple(map(float,rgb)),opacity)
-            proposal=apply(canvas,stroke,x,y)
-            loss=mse(proposal,target)
+            # Evaluate candidate in a 3-radius local window. The omitted
+            # Gaussian tails are below exp(-18); acceptance uses the full canvas.
+            r=int(np.ceil(3*max(rx,ry)))
+            sl=(slice(max(0,cy-r),min(h,cy+r+1)),slice(max(0,cx-r),min(w,cx+r+1)))
+            a=mask(proto,x[sl],y[sl])[...,None]
+            old=canvas[sl]; ref=target[sl]
+            rgb=np.clip(np.sum(a*(ref-(1-a)*old),axis=(0,1))/max(float(np.sum(a*a)),1e-12),0,1)
+            proposal=old*(1-a)+rgb*a
+            delta=np.sum((proposal-ref)**2,dtype=np.float64)-np.sum((old-ref)**2,dtype=np.float64)
+            loss=history[-1]+float(delta)/target.size
             if loss<best_loss:
-                best=(stroke,proposal); best_loss=loss
+                best=Stroke(cx,cy,rx,ry,proto.angle,tuple(map(float,rgb)),opacity)
+                best_loss=loss
+        best_loss=history[-1]
         if best is not None:
-            stroke,canvas=best
-            strokes.append(stroke)
+            proposal=apply(canvas,best,x,y)
+            exact=mse(proposal,target)
+            if exact<best_loss:
+                canvas=proposal
+                strokes.append(best)
+                best_loss=exact
         history.append(best_loss)
         if (i+1)%capture==0 or i+1==budget:
             frames.append(canvas.copy())
