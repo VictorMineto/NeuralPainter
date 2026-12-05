@@ -12,9 +12,9 @@ Neural Painter reconstructs images using ordered, translucent Gaussian brush str
 
 <p align="center"><img src="assets/gallery/alpine_dusk/painting.gif" width="640" alt="Alpine Dusk: reference on the left, evolving reconstruction on the right"></p>
 
-<p align="center"><em>Reference (left) · Progressive reconstruction (right) — 1,800 iterations</em></p>
+<p align="center"><em>Reference (left). Progressive reconstruction (right) : 1,800 iterations</em></p>
 
-<p align="center"><b>49.34 dB PSNR</b> · 1,681 accepted strokes · 1.165 × 10⁻⁵ final MSE</p>
+<p align="center"><b>49.34 dB PSNR</b>/ 1,681 accepted strokes/ 1.165 × 10⁻⁵ final MSE</p>
 
 | Reference | Final reconstruction |
 |:---:|:---:|
@@ -38,11 +38,11 @@ PSNR (dB) at checkpoints within the same 1,800-iteration Alpine Dusk run (64 × 
 |---:|---:|---:|---:|---:|
 | 29.63 | 33.28 | 42.39 | **49.34** | 1.165e-5 |
 
-These are measured results from the bundled JavaScript reference generator, not the PyTorch refinement stage. The reference uses its own RNG and truncated local Gaussian rendering; the Python implementation verifies full-canvas updates. Metrics precede GIF quantization. The animation uses smooth display upsampling and an adaptive palette; it does not increase the underlying 64 × 64 numerical resolution. Checkpoints share a radius schedule designed for the full budget, so they are not independent shorter runs. Targets are original procedural illustrations, not reproductions of existing paintings.
+These are measured results from the bundled JavaScript reference generator, not the PyTorch refinement stage. The reference uses its own RNG and truncated local Gaussian rendering; the Python implementation verifies full-canvas updates. Metrics precede GIF quantization. The animation uses smooth display upsampling and an adaptive palette; it does not increase the underlying 64 x 64 numerical resolution. Checkpoints share a radius schedule designed for the full budget, so they are not independent shorter runs. Targets are original procedural illustrations, not reproductions of existing paintings.
 
 ## Quick start
 
-Python 3.10+; CPU is sufficient.
+Python 3.10+ (CPU is sufficient)
 
 ```bash
 git clone https://github.com/VictorMineto/Neural_Painter.git
@@ -86,6 +86,6 @@ node scripts/build_reference_gallery.mjs alpine_dusk
 
 ## Limitations
 
-This is per-image inverse graphics, not training a generalizable neural network. MSE and PSNR quantify pixel fidelity, not artistic merit. The built-in targets are low-resolution illustrations; complex high-resolution images require larger budgets and additional evaluation. Compare methods with matched configurations and multiple seeds, and include both search and refinement in total runtime.
+This is per-image inverse graphics, not training a generalizable neural network. MSE and PSNR quantify pixel fidelity. The built-in targets are low-resolution illustrations. Complex high-resolution images require larger budgets and additional evaluation. Compare methods with matched configurations and multiple seeds, and include both search and refinement in total runtime.
 
 
