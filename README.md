@@ -12,7 +12,7 @@ Neural Painter reconstructs images using ordered, translucent Gaussian brush str
 
 <p align="center"><img src="assets/gallery/alpine_dusk/painting.gif" width="640" alt="Alpine Dusk: reference on the left, evolving reconstruction on the right"></p>
 
-<p align="center"><em>Reference (left). Progressive reconstruction (right) : 1,800 iterations</em></p>
+<p align="center"><em>Reference (left) & Progressive reconstruction (right) : 1,800 iterations</em></p>
 
 <p align="center"><b>49.34 dB PSNR</b>/ 1,681 accepted strokes/ 1.165 × 10⁻⁵ final MSE</p>
 
